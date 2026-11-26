@@ -1,0 +1,15 @@
+loaded 715724 ticks from 18228261 messages, replayed 20 time(s)
+ready
+variant spsc.hpp, percall, RingBuffer<48-byte payload, 65536>
+source memory, fixed occupancy: depth 1, period 1000.0 ns
+clock step 1.15 ns, timer overhead 9.16 ns
+ns                          samples       p50       p99     p99.9    p99.99        max
+spsc/percall/push          14314479      30.9      33.2      37.8      72.2      513.2
+spsc/percall/pop           14314478      42.4      50.4      53.8      56.1      510.9
+spsc/percall/pop_empty            0       0.0       0.0       0.0       0.0        0.0
+spsc/percall/e2e           14314478    1057.3    1066.5    1069.9    1075.6     1524.7
+occupancy at push (of 65535): p50 1, p90 1, p99 1, max 1, mean 1; 0.0% of pushes at least half full, 0.0% at least 90% full (3999999 pushes)
+note: occupancy covers the first 4000000 of 14314480 pushes (--record-max)
+packets 0, messages 364565220, ticks 14314480, lost 0, malformed 0; full 0, empty polls 0; 1.00 M ticks/s first push to last pop
+minor page faults during the run: producer 0, consumer 0
+summary: messages=364565220 ticks=14314480 qty=3609951480

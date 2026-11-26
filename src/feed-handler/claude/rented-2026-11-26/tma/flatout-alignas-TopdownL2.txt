@@ -1,0 +1,50 @@
+# started on Thu Nov 26 08:28:26 2026
+
+
+ Performance counter stats for 'system wide':
+
+CPU2            126256273      INST_RETIRED.ANY                 #      8.3 %  tma_core_bound         
+CPU2                                                                    #     64.9 %  tma_memory_bound         (28.97%)
+CPU3            256023164      INST_RETIRED.ANY                 #     12.6 %  tma_core_bound         
+CPU3                                                                    #     40.6 %  tma_memory_bound         (28.18%)
+CPU2            341001003      RESOURCE_STALLS.SB                                                      (28.96%)
+CPU3             11016227      RESOURCE_STALLS.SB                                                      (28.18%)
+CPU2            310551099      IDQ_UOPS_NOT_DELIVERED.CORE      #     -0.3 %  tma_fetch_bandwidth    
+CPU2                                                                    #     13.6 %  tma_fetch_latency        (28.96%)
+CPU3            371244111      IDQ_UOPS_NOT_DELIVERED.CORE      #      3.2 %  tma_fetch_bandwidth    
+CPU3                                                                    #     12.8 %  tma_fetch_latency        (28.72%)
+CPU2            184671945      IDQ.MS_UOPS                      #      7.8 %  tma_heavy_operations   
+CPU2                                                                    #      5.1 %  tma_light_operations     (28.96%)
+CPU3            120919620      IDQ.MS_UOPS                      #      2.6 %  tma_heavy_operations   
+CPU3                                                                    #     11.1 %  tma_light_operations     (29.32%)
+CPU2              2713340      INT_MISC.RECOVERY_CYCLES                                                (29.51%)
+CPU3             20850777      INT_MISC.RECOVERY_CYCLES                                                (29.91%)
+CPU2            204470387      RS_EVENTS.EMPTY_CYCLES                                                  (23.68%)
+CPU3             79815981      RS_EVENTS.EMPTY_CYCLES                                                  (23.94%)
+CPU2                 3990      BR_MISP_RETIRED.ALL_BRANCHES     #      0.0 %  tma_branch_mispredicts 
+CPU2                                                                    #      0.6 %  tma_machine_clears       (23.68%)
+CPU3              1156867      BR_MISP_RETIRED.ALL_BRANCHES     #      6.1 %  tma_branch_mispredicts 
+CPU3                                                                    #     10.9 %  tma_machine_clears       (23.94%)
+CPU2             53562391      UOPS_EXECUTED.CYCLES_GE_3_UOPS_EXEC                                        (23.68%)
+CPU3            124720835      UOPS_EXECUTED.CYCLES_GE_3_UOPS_EXEC                                        (23.94%)
+CPU2            141350111      UOPS_EXECUTED.CYCLES_GE_1_UOP_EXEC                                        (23.68%)
+CPU3            255321907      UOPS_EXECUTED.CYCLES_GE_1_UOP_EXEC                                        (23.94%)
+CPU2             98055532      UOPS_EXECUTED.CYCLES_GE_2_UOPS_EXEC                                        (23.68%)
+CPU3            184304572      UOPS_EXECUTED.CYCLES_GE_2_UOPS_EXEC                                        (23.94%)
+CPU2            587127843      CPU_CLK_UNHALTED.THREAD                                                 (29.60%)
+CPU3            580618187      CPU_CLK_UNHALTED.THREAD                                                 (29.93%)
+CPU2            303077162      UOPS_RETIRED.RETIRE_SLOTS                                               (29.60%)
+CPU3            319761996      UOPS_RETIRED.RETIRE_SLOTS                                               (29.93%)
+CPU2            209965831      CYCLE_ACTIVITY.STALLS_MEM_ANY                                           (29.61%)
+CPU3            239047985      CYCLE_ACTIVITY.STALLS_MEM_ANY                                           (29.93%)
+CPU2             79603781      IDQ_UOPS_NOT_DELIVERED.CYCLES_0_UOPS_DELIV.CORE                                        (29.61%)
+CPU3             74270615      IDQ_UOPS_NOT_DELIVERED.CYCLES_0_UOPS_DELIV.CORE                                        (29.93%)
+CPU2            441600663      CYCLE_ACTIVITY.STALLS_TOTAL                                             (29.61%)
+CPU3            325295900      CYCLE_ACTIVITY.STALLS_TOTAL                                             (29.40%)
+CPU2               449579      MACHINE_CLEARS.COUNT                                                    (23.69%)
+CPU3              2048389      MACHINE_CLEARS.COUNT                                                    (22.81%)
+CPU2            306704958      UOPS_ISSUED.ANY                                                         (23.14%)
+CPU3            631438614      UOPS_ISSUED.ANY                                                         (22.22%)
+
+       1.773815563 seconds time elapsed
+

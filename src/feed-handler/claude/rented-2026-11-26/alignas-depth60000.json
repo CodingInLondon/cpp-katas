@@ -1,0 +1,14 @@
+{
+  "context": {"variant": "spsc.hpp", "mode": "percall", "buckets": 65536,
+    "source": "memory", "speed": 10.000, "depth": 60000, "period_ns": 1000.0, "work_ns": 0.0, "repeat": 20,
+    "clock_step_ns": 1.146, "timer_overhead_ns": 9.164, "messages": 364565220, "ticks": 14314480,
+    "lost_messages": 0, "full": 0, "empty_polls": 0, "mticks_per_s": 1.000,
+    "occupancy_p50": 60000, "occupancy_p90": 60000, "occupancy_p99": 60000, "occupancy_max": 60000, "occupancy_mean": 60000.0,
+    "occupancy_above_half": 1.0000, "occupancy_above_90pct": 1.0000},
+  "benchmarks": [
+    {"name": "spsc/percall/push", "run_name": "spsc/percall/push", "run_type": "iteration", "iterations": 14254480, "time_unit": "ns", "p50": 30.93, "p99": 33.22, "p99.9": 37.80, "p99.99": 71.02, "max": 545.27},
+    {"name": "spsc/percall/pop", "run_name": "spsc/percall/pop", "run_type": "iteration", "iterations": 14194480, "time_unit": "ns", "p50": 30.93, "p99": 35.51, "p99.9": 42.38, "p99.99": 44.68, "max": 423.84},
+    {"name": "spsc/percall/pop_empty", "run_name": "spsc/percall/pop_empty", "run_type": "iteration", "iterations": 0, "time_unit": "ns", "p50": 0.00, "p99": 0.00, "p99.9": 0.00, "p99.99": 0.00, "max": 0.00},
+    {"name": "spsc/percall/e2e", "run_name": "spsc/percall/e2e", "run_type": "iteration", "iterations": 14194480, "time_unit": "ns", "p50": 59985234.29, "p99": 59985242.31, "p99.9": 59985248.04, "p99.99": 59985262.93, "max": 59985630.64}
+  ]
+}

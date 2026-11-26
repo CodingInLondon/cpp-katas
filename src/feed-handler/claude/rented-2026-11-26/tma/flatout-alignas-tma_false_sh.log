@@ -1,0 +1,14 @@
+Events disabled
+loaded 715724 ticks from 18228261 messages, replayed 5 time(s)
+ready
+Events enabled
+Events disabled
+variant spsc.hpp, e2e, RingBuffer<48-byte payload, 65536>
+source memory, bursts: speed 0, consumer work 0.0 ns
+clock step 1.15 ns, timer overhead 9.16 ns
+ns                          samples       p50       p99     p99.9    p99.99        max
+spsc/e2e/e2e                3578620 1762201.6 1773857.3 1774747.4 1775006.2  1775400.3
+occupancy at push (of 65535): p50 65519, p90 65527, p99 65531, max 65535, mean 57603; 88.2% of pushes at least half full, 77.4% at least 90% full (3578620 pushes)
+packets 0, messages 91141305, ticks 3578620, lost 0, malformed 0; full 3155, empty polls 0; 37.66 M ticks/s first push to last pop
+minor page faults during the run: producer 0, consumer 0
+summary: messages=91141305 ticks=3578620 qty=902487870

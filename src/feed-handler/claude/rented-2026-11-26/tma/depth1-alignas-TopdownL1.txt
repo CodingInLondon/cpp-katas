@@ -1,0 +1,22 @@
+# started on Thu Nov 26 08:25:41 2026
+
+
+ Performance counter stats for 'system wide':
+
+CPU2           7738581251      IDQ.MS_UOPS                      #     22.5 %  tma_retiring             (83.32%)
+CPU3           7551092503      IDQ.MS_UOPS                      #     22.2 %  tma_retiring             (83.34%)
+CPU2            382459426      IDQ_UOPS_NOT_DELIVERED.CORE      #      0.8 %  tma_frontend_bound     
+CPU2                                                                    #     76.5 %  tma_backend_bound        (83.32%)
+CPU3            229166824      IDQ_UOPS_NOT_DELIVERED.CORE      #      0.5 %  tma_frontend_bound     
+CPU3                                                                    #     77.0 %  tma_backend_bound        (83.34%)
+CPU2             19813108      INT_MISC.RECOVERY_CYCLES         #      0.3 %  tma_bad_speculation      (66.69%)
+CPU3             19669210      INT_MISC.RECOVERY_CYCLES         #      0.3 %  tma_bad_speculation      (66.68%)
+CPU2          12449155080      CPU_CLK_UNHALTED.THREAD                                                 (83.35%)
+CPU3          12451034256      CPU_CLK_UNHALTED.THREAD                                                 (83.34%)
+CPU2          11185212830      UOPS_RETIRED.RETIRE_SLOTS                                               (83.35%)
+CPU3          11056394172      UOPS_RETIRED.RETIRE_SLOTS                                               (83.34%)
+CPU2          11257404276      UOPS_ISSUED.ANY                                                         (83.33%)
+CPU3          11126218936      UOPS_ISSUED.ANY                                                         (83.31%)
+
+       5.146797976 seconds time elapsed
+

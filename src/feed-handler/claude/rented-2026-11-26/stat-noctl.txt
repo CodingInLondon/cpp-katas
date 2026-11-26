@@ -1,0 +1,12 @@
+# started on Thu Nov 26 07:19:54 2026
+
+
+ Performance counter stats for 'system wide':
+
+CPU2           3377345739      instructions                                                          
+CPU3           2682003470      instructions                                                          
+CPU2          12763481765      cycles                                                                
+CPU3          12492710352      cycles                                                                
+
+       5.145346448 seconds time elapsed
+
