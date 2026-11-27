@@ -10,6 +10,7 @@ end-of-session, so ItchParser::start() returns on its own.
 import argparse
 import socket
 import struct
+import time
 
 SESSION = b"SMOKETEST1"            # 10 bytes
 START_TS_NS = 34_200 * 10**9       # 09:30:00, nanoseconds after midnight
@@ -52,42 +53,73 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=12345)
-    ap.add_argument("--messages", type=int, default=1000)
+    ap.add_argument("--messages", type=int, default=1000,
+                    help="messages to send; ignored when --duration is given")
     ap.add_argument("--per-packet", type=int, default=10)
     ap.add_argument("--drop-packet", type=int, default=None, metavar="N",
                     help="do not send data packet N (0-based) to exercise gap detection")
+    ap.add_argument("--rate", type=float, default=0.0, metavar="PPS",
+                    help="packets per second (0: as fast as possible)")
+    ap.add_argument("--duration", type=float, default=None, metavar="SECONDS",
+                    help="keep sending for this long instead of a fixed message count")
+    ap.add_argument("--no-end", action="store_true",
+                    help="do not send the end-of-session packet, so the receiver keeps running")
     args = ap.parse_args()
 
-    msgs = [message(i) for i in range(args.messages)]
-    chunks = [msgs[i:i + args.per_packet] for i in range(0, len(msgs), args.per_packet)]
-
-    if args.drop_packet is not None and args.drop_packet == len(chunks) - 1:
-        print("warning: dropping the last data packet is not detected as a gap, "
-              "the end-of-session packet is not checked for sequence")
+    if args.rate <= 0 and args.duration is not None:
+        ap.error("--duration needs a --rate")
 
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     sent_packets = sent_messages = ticks = qty_sum = 0
-    lost = 0
+    lost = dropped = 0
     sequence = 1                    # MoldUDP64 sequence numbers start at 1
+    next_send = start = time.monotonic()
+    i = 0                           # message index, also the timestamp step
+    n = 0                           # packet index
 
-    for n, chunk in enumerate(chunks):
-        if n == args.drop_packet:
-            if n != len(chunks) - 1:
-                lost += len(chunk)
-        else:
-            sock.sendto(packet(sequence, [m for m, _ in chunk]), (args.host, args.port))
-            sent_packets += 1
-            sent_messages += len(chunk)
-            ticks += sum(1 for _, q in chunk if q)
-            qty_sum += sum(q for _, q in chunk)
-        sequence += len(chunk)
+    def more():
+        if args.duration is not None:
+            return time.monotonic() - start < args.duration
+        return i < args.messages
 
-    sock.sendto(packet(sequence, [], count=0xFFFF), (args.host, args.port))
-    sent_packets += 1
+    try:
+        while more():
+            count = args.per_packet if args.duration is not None else min(args.per_packet, args.messages - i)
+            chunk = [message(i + k) for k in range(count)]
+            i += count
+
+            if n == args.drop_packet:
+                dropped = len(chunk)
+                lost += dropped
+            else:
+                sock.sendto(packet(sequence, [m for m, _ in chunk]), (args.host, args.port))
+                sent_packets += 1
+                sent_messages += len(chunk)
+                ticks += sum(1 for _, q in chunk if q)
+                qty_sum += sum(q for _, q in chunk)
+            sequence += len(chunk)
+            n += 1
+
+            if args.rate > 0:
+                next_send += 1.0 / args.rate
+                delay = next_send - time.monotonic()
+                if delay > 0:
+                    time.sleep(delay)
+    except KeyboardInterrupt:
+        pass
+
+    if args.drop_packet is not None and args.drop_packet == n - 1:
+        print("warning: dropping the last data packet is not detected as a gap, "
+              "the end-of-session packet is not checked for sequence")
+        lost -= dropped
+
+    if not args.no_end:
+        sock.sendto(packet(sequence, [], count=0xFFFF), (args.host, args.port))
+        sent_packets += 1
 
     # Same field order as the println suggested for main.cpp
     print(f"expected: packets {sent_packets} messages {sent_messages} ticks {ticks} "
-          f"lost {lost} malformed 0 sum {qty_sum}")
+          f"lost {lost} malformed 0 sum {qty_sum}  ({time.monotonic() - start:.1f} s)")
 
 
 if __name__ == "__main__":
