@@ -10,3 +10,8 @@ From inside the feed-handler directory:
 Run it:
 
 `./build/feed-handler`
+
+To generate multicast UDP traffic, use the python script:
+
+`python3 claude/itch-send.py --host 239.1.1.1 --port 12345 --rate 200 --duration 300   # terminal 2`
+
