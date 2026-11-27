@@ -28,12 +28,14 @@ class TickHandler{
 
         // Store aggregates
         _counters.rolling_sum.store(_rolling_sum.get_sum(), std::memory_order_relaxed);
+
         if (auto max = _rolling_max.get_max())
             _counters.rolling_max.store(*max, std::memory_order_relaxed);
+
         _counters.last_update_ns.store(tick.ts_ns, std::memory_order_relaxed);
 
 
-        //To delete
+        //TODO: call this from the SPSC consumer
         _book.on_tick(tick);
 
     }
@@ -41,11 +43,11 @@ class TickHandler{
 
     private:
 
-    RollingSum<30, 1000000000> _rolling_sum;
-    RollingMax<30000000000> _rolling_max;
-    RingBuffer<Tick, 65536> _ring_buffer;
-    Book<65536, 65536> _book;
-    Pool<Tick, 65536> pool;
+    RollingSum<30, 1000000000>  _rolling_sum;
+    RollingMax<30000000000>     _rolling_max;
+    RingBuffer<Tick, 65536>     _ring_buffer;
+    Book<65536, 65536>          _book;
+    Pool<Tick, 65536>           _pool;
     
 
     TelemetryCounters& _counters;
