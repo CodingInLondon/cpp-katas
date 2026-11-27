@@ -1,4 +1,4 @@
-# Modern C++ - Top 5 features for each version
+# Modern C++ - Top features for each version
 
 ```mermaid
 timeline
@@ -25,7 +25,7 @@ As a general-purpose language, C++ is a dinosaur. As a highly specialised tool, 
 
 New features make C++ faster, more explicit, and (sometimes) safer. Modern C++ is still as close to the metal as you can get and yes, **you can still shoot yourself in the foot even if you're careful**. 
 
-This document is a quick overview of the new features, **five** of which have been arbitrarily picked for each revision of the standard. 
+This document is a quick overview of the new features, a handful of which have been arbitrarily picked for each revision of the standard. 
 
 
 ---
@@ -177,7 +177,21 @@ This document is a quick overview of the new features, **five** of which have be
    template<std::integral T>
    T add(T a, T b) { return a+b; }
    ``` 
-   *Use-case:* Widely used to constrain generic code (e.g. numeric algorithms). Makes templates self-documenting. (Trade-off: compiler support maturation required, but now generally available.)
+   *Use-case:* Widely used to constrain generic code (e.g. numeric algorithms). Makes templates self-documenting. 
+
+
+   A `requires` clause can also spell out an ad-hoc constraint without naming a concept, e.g. "the handler must accept a `Tick`":
+   ```cpp
+   template <typename Handler>
+   requires 
+      requires(Handler& h, const Tick& t) { 
+         h.on_tick(t); }
+   class ItchParser{
+       // ...
+   };
+   ```
+   *Use-case:* Static polymorphism with an explicit contract: the requires clause documents what the handler must provide, as an abstract base class would, but dispatch happens at compile time. 
+ 
 
 2. **`std::format`** – *Purpose:* Safe, extensible text formatting (like Python's format or fmt library). It simplifies formatted output with `{}` placeholders. 
    ```cpp
@@ -193,39 +207,6 @@ This document is a quick overview of the new features, **five** of which have be
        std::cout << x; // prints 2 4
    ``` 
    *Use-case:* Makes complex data processing concise (filter/map pipelines). (Trade-off: a learning curve, and potential hidden cost if laziness is misused.)
-
-4. **Coroutines** (`co_await`) – *Purpose:* Language-level support for lazy/asynchronous functions. Coroutines let you write async code (or iterators) as if it were linear, hiding the state machine. 
-   ```cpp
-   #include <coroutine>
-   #include <iostream>
-
-   struct Task {
-       struct promise_type {
-           Task get_return_object() {
-               return Task{std::coroutine_handle<promise_type>::from_promise(*this)};
-           }
-           std::suspend_never initial_suspend() noexcept { return {}; }
-           std::suspend_never final_suspend() noexcept { return {}; }
-           void return_void() {}
-           void unhandled_exception() { std::terminate(); }
-       };
-
-       std::coroutine_handle<promise_type> handle;
-   };
-
-   Task async_work() {
-       std::cout << "Start work\n";
-       co_await std::suspend_always{}; // suspend coroutine here
-       std::cout << "Resume work\n";
-   }
-
-   int main() {
-       Task t = async_work();      // runs up to the co_await, prints "Start work"
-       std::cout << "Suspended, back in main\n";
-       t.handle.resume();          // prints "Resume work", coroutine runs to completion
-   }
-   ``` 
-   *Use-case:* Useful for async I/O, event loops, and generators. (Trade-off: complexity of promises/schedulers; debugging stacks can be non-obvious.)
 
 5. **Modules** – *Purpose:* A new modular import system to replace textual headers. Promises faster builds (no redundant parsing) and better encapsulation. 
    ```cpp
