@@ -14,6 +14,7 @@ struct alignas(64) TelemetryCounters{
     std::atomic<std::int64_t> last_update_ns{0};
     std::atomic<std::int64_t> rolling_sum{0};
     std::atomic<std::int64_t> rolling_max{0};
+    std::atomic<std::size_t>  occupancy{0};
 };
 
 
@@ -41,11 +42,10 @@ class Telemetry{
 
     void run(std::stop_token stop){
 
-        constexpr auto period = std::chrono::minutes(1);
+        constexpr auto period = std::chrono::seconds(1);
         std::mutex m;
         std::condition_variable_any cv;
         auto next = std::chrono::steady_clock::now() + period;
-
 
         while(!stop.stop_requested()){
 
@@ -64,8 +64,6 @@ class Telemetry{
                 next += period;
 
         }
-
-
     }
 
     void report(){
