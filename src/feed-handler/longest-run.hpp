@@ -17,7 +17,7 @@ class LongestRun{
 
         assert(_candidate_runs.size() < Capacity);
 
-        // Go through the queue to elimiate out-of-range runs
+        // Go through the queue to eliminate out-of-range runs
         while(!_candidate_runs.empty() ){
 
             auto& run = _candidate_runs.front();
@@ -54,7 +54,13 @@ class LongestRun{
     }
 
     std::int64_t get_max_run(){
-        return _max_runs;
+
+        if (_candidate_runs.empty()) 
+            return 0;
+        else
+            // Max run is either the oldest current run or a past run (stored in _max_runs) 
+            return std::max(_candidate_runs.front().count, _max_runs);
+
     }
 
 
