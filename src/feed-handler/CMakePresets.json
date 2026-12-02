@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "configurePresets": [
+    { "name": "debug", "binaryDir": "${sourceDir}/build",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" } },
+    { "name": "prod",  "binaryDir": "${sourceDir}/build-prod",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" } }
+  ],
+  "buildPresets": [
+    { "name": "debug", "configurePreset": "debug" },
+    { "name": "prod",  "configurePreset": "prod" }
+  ]
+}
+
+

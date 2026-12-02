@@ -46,9 +46,4 @@ core.[0-9]*
 
 # Build output
 build/
-
-# Local notes
-src/feed-handler/ssh
-
-# Raw perf output from the rented server; the summary .md is kept
-src/feed-handler/claude/rented-2026-11-26/
+build-*/

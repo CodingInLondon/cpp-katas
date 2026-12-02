@@ -29,6 +29,15 @@ add_custom_command(TARGET spsc-regression-test POST_BUILD
    COMMENT "Running SPSC regression test")
 
 
+add_executable(pool-regression-test claude/pool-regression-test.cpp)
+target_compile_options(pool-regression-test PRIVATE -Wall -Wextra -Wshadow)
+add_test(NAME pool-regression COMMAND pool-regression-test)
+
+#Run it on every build. A failing check fails the build.
+add_custom_command(TARGET pool-regression-test POST_BUILD
+  COMMAND pool-regression-test
+  COMMENT "Running pool regression test")
+
 add_executable(spsc-stress-test claude/spsc-stress-test.cpp)
 target_compile_options(spsc-stress-test PRIVATE -Wall -Wextra -Wshadow -fsanitize=thread -O1 -g)
 target_link_options(spsc-stress-test PRIVATE -fsanitize=thread)
