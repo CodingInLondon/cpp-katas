@@ -34,6 +34,8 @@ struct Order{
     Order* prev{};
     Order* next{};
 
+    //TODO: add a link to the level
+
 };
 
 struct Level{
@@ -45,6 +47,8 @@ struct Level{
 
 // There is one such book per instrument / venue / side
 // To be created on the heap
+// TODO: measure the tail latency introduced by memory allocation in the basic design of this book.
+// then benchmark the solutions
 template <std::size_t max_levels, std::size_t max_orders> 
 class Book{
 
@@ -77,13 +81,13 @@ class Book{
                 if (tick.order_id > 0)[[likely]]{
 
                     auto [it, inserted] = _orders.try_emplace(tick.order_id);
+                    //TODO: avoid memory allocation.
 
                     assert(inserted);
 
                     if (!inserted)[[unlikely]]
                         break;
 
-                    //Order& order = _orders[tick.order_id];//Create the new order in the hash map
                     Order& order = it->second;
 
                     order.order_id = tick.order_id;
@@ -92,7 +96,8 @@ class Book{
                     order.bid = tick.bid;
 
                     // Add new level if it did not exist
-                    Level& level = tick.bid ? _bid_levels[tick.price] : _ask_levels[tick.price];
+                    Level& level = tick.bid ? _bid_levels[tick.price] : _ask_levels[tick.price]; 
+                    //TODO: avoid memory allocation                    
 
                     // Insert at the tail of the list
                     if (level.tail != nullptr){
@@ -148,6 +153,7 @@ class Book{
             order_to_delete.next->prev = order_to_delete.prev;
         }
 
+        // TODO: add a reference to the Level or the order to avoid this O(log N) look-up 
         auto levels_it = levels.find(order_to_delete.price);
 
         assert(levels_it != levels.end());
