@@ -1,4 +1,6 @@
-# Build the feed handler. 
+# How to use
+
+## Build the feed handler 
 
 From inside the feed-handler directory:
 
@@ -7,7 +9,7 @@ From inside the feed-handler directory:
 
 `cmake --build build`
 
-Run it:
+## Run it
 
 `./build/feed-handler`
 

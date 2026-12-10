@@ -12,6 +12,7 @@ For realistic benchmarking, profiling (perf, TMA) and hardware tuning (CPU isola
 - a refurbished Intel Core i7
 - a rented Intel Xeon (from Cherry Servers)
 
+Regression tests, benchmark harnesses, traffic generators (synthetic or replay) are left to Claude Code.
 
 ## Directory structure
 
